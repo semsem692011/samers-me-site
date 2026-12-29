@@ -91,18 +91,6 @@
       radial-gradient(700px 500px at 95% 90%,rgba(255,90,0,.07),transparent 60%),
       linear-gradient(180deg,#101012,#0a0a0b 70%);
   }
-  /* Ghost word: always "SAMER" in Latin in both languages, behind the
-     text column on the start side (right in Arabic, left in English),
-     never behind the photo */
-  .hero-ghost{
-    position:absolute;top:70px;z-index:0;pointer-events:none;
-    font-family:"Anton","Arial Narrow",sans-serif;font-size:clamp(90px,14vw,215px);line-height:.9;
-    color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.09);
-    direction:ltr;white-space:nowrap;user-select:none;
-  }
-  /* Physical sides, since the word itself is always LTR Latin */
-  html[dir="rtl"] .hero-ghost{right:-1%;left:auto}
-  html[dir="ltr"] .hero-ghost{left:-1%;right:auto}
   .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
   .hero-tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);
     padding:7px 18px;border-radius:999px;font-weight:700;font-size:15px;color:#e8e5df}
@@ -699,7 +687,6 @@
 
   <!-- Hero -->
   <div class="hero">
-    <div class="hero-ghost" aria-hidden="true" dir="ltr">SAMER</div>
     <div class="wrap">
       <div class="hero-grid">
         <div>
