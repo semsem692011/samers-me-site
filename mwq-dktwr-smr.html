@@ -1242,7 +1242,7 @@
             <div class="audio-body">
               <div class="audio-head">
                 <p class="audio-title" data-i18n="work_nazar_track1">تتر برنامج نظر - 1</p>
-                <span class="audio-time">0:00 / 2:59</span>
+                <span class="audio-time">0:00 / 2:58</span>
               </div>
               <input type="range" class="audio-seek" dir="ltr" min="0" max="1000" value="0" step="1"
                      data-i18n-aria="work_nazar_seek1" aria-label="شريط تقدّم تتر برنامج نظر - 1">
@@ -2567,21 +2567,52 @@
     var seek = track.querySelector(".audio-seek");
     var time = track.querySelector(".audio-time");
     var scrubbing = false;
+    var fallbackTotal = (time.textContent.split("/")[1] || "").trim();
+    /* Single-file export inlines each MP3 as a data URI typed
+       application/octet-stream, which browsers refuse to play.
+       On first use, decode it into an audio/mpeg Blob URL instead.
+       Until then, do not preload the multi-megabyte data URI. */
+    var embedded = /^data:/i.test(audio.getAttribute("src") || "");
+    if (embedded) audio.preload = "none";
+    function ensurePlayable(){
+      if (!embedded) return;
+      embedded = false;
+      var src = audio.getAttribute("src") || "";
+      var comma = src.indexOf(",");
+      if (comma < 0) return;
+      var payload = src.slice(comma + 1);
+      try {
+        var binary = atob(payload);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        audio.src = URL.createObjectURL(new Blob([bytes], {type: "audio/mpeg"}));
+      } catch (e) {
+        audio.src = "data:audio/mpeg;base64," + payload;
+      }
+      audio.preload = "auto";
+      audio.load();
+    }
     function paint(){
-      var dur = audio.duration || 0;
+      var dur = isFinite(audio.duration) ? audio.duration : 0;
       var shown = scrubbing && dur ? (seek.value / 1000) * dur : audio.currentTime;
       var pct = dur ? (shown / dur) * 100 : 0;
       if (!scrubbing) seek.value = dur ? Math.round((audio.currentTime / dur) * 1000) : 0;
       seek.style.setProperty("--p", pct + "%");
-      time.textContent = fmtTime(shown) + " / " + fmtTime(dur);
+      time.textContent = fmtTime(shown) + " / " + (dur ? fmtTime(dur) : fallbackTotal);
     }
     btn.addEventListener("click", function(){
       if (audio.paused){
+        ensurePlayable();
         audioTracks.forEach(function(other){
           var a = other.querySelector("audio");
           if (a !== audio) a.pause();
         });
-        audio.play();
+        var attempt = audio.play();
+        if (attempt && attempt.catch) attempt.catch(function(){
+          audio.load();
+          var retry = audio.play();
+          if (retry && retry.catch) retry.catch(function(){});
+        });
       } else audio.pause();
     });
     audio.addEventListener("play", function(){
@@ -2600,7 +2631,18 @@
     seek.addEventListener("pointerdown", function(){ scrubbing = true; });
     seek.addEventListener("input", function(){ scrubbing = true; paint(); });
     seek.addEventListener("change", function(){
-      if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration;
+      var ratio = seek.value / 1000;
+      ensurePlayable();
+      if (isFinite(audio.duration) && audio.duration) {
+        audio.currentTime = ratio * audio.duration;
+      } else {
+        audio.addEventListener("loadedmetadata", function applySeek(){
+          audio.removeEventListener("loadedmetadata", applySeek);
+          if (isFinite(audio.duration) && audio.duration)
+            audio.currentTime = ratio * audio.duration;
+          paint();
+        });
+      }
       scrubbing = false; paint();
     });
     seek.addEventListener("pointerup", function(){ scrubbing = false; });
