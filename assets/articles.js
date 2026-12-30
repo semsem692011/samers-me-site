@@ -26,13 +26,72 @@
      }
      The newest article becomes the featured one automatically;
      clicking any article opens its full text in the reading view.
-     Each article also needs its static share page at
-     articles/<id>.html carrying its own title, description and
-     photo, forwarding to #article-<id>. The newest article is
+     Each article also needs its standalone page at
+     articles/<id>.html: the article itself, with its own title,
+     description and photo, opening at once without the site.
+     اقرأ المقالة links straight to that page. The newest article is
      also mirrored as a static card inside #articlesBody in
      index.html, so the section holds its height and content
      before this chunk loads; keep that copy in step. */
   var ARTICLES = [
+    {
+      id: "beautiful-theft-of-a-lifetime",
+      category: "reflections",
+      date: "2026-12-31",
+      image: "assets/samer-guitar.jpg",
+      imagePosition: "56% 42%",
+      imageAfter: 5,
+      imageAlt: {
+        ar: "الموسيقار د. سامر عبدالشافي يعزف على جيتار أكوستيك في ضوء دافئ قادم من نافذة",
+        en: "Musician Dr. Samer Abdelshafy playing an acoustic guitar in warm light coming through a window"
+      },
+      imageCaption: {
+        ar: "الموسيقار د. سامر عبدالشافي",
+        en: "Musician Dr. Samer Abdelshafy"
+      },
+      title: {
+        ar: "سرقة <span class='orange'>العمر</span> الجميلة",
+        en: "The Beautiful Theft of a <span class='orange'>Lifetime</span>"
+      },
+      subtitle: {
+        ar: "حكاية الساعات اللي بتختفي قدام المزيكا",
+        en: "The Tale of the Hours That Vanish Before the Music"
+      },
+      excerpt: {
+        ar: "في حاجة في <strong class='orange'>التأليف والتوزيع الموسيقي</strong> يمكن ناس كتير من برا المجال مش واخدة بالها منها وهي إن الشغلانة دي <strong class='orange'>بتسرق العمر</strong>.",
+        en: "There is something in <strong class='orange'>composing and arranging music</strong> that many people outside the field may not be aware of, and that is that this craft <strong class='orange'>steals your lifetime</strong>."
+      },
+      body: {
+        ar: [
+          "في حاجة في <strong class='orange'>التأليف والتوزيع الموسيقي</strong> يمكن ناس كتير من برا المجال مش واخدة بالها منها وهي إن الشغلانة دي <strong class='orange'>بتسرق العمر</strong>.",
+          "مش قصدي إنها بتسرقه بمعنى وحش لكنها حرفيا <strong class='orange'>بتخطف الوقت</strong> منك وأنت مش حاسس.",
+          "ممكن تقعد في الاستوديو الساعة تسعة أو عشرة بالليل وكل اللي في دماغك إنك هتجرب <strong class='orange'>جملة لحنية صغيرة</strong> أو تظبط <strong class='orange'>فكرة توزيع</strong> في خيالك.",
+          "تندمج مع الآلات و<strong class='orange'>تعيش جوه النغمات</strong> وفجأة ترفع عينك تلاقي <strong class='orange'>النهار طلع</strong> والساعة بقت سبعة أو تمانية الصبح.",
+          "ساعات طويلة عدت وأنت حرفيا ما تعرفش عدت إزاي ولا إمتى لأنك كنت في <strong class='orange'>عالم تاني خالص</strong> <strong class='orange'>برا حسابات الساعة والوقت</strong>.",
+          "الناس بتسمع الأغنية أو المقطوعة في تلات أو أربع دقايق لكنها ما بتشوفش <strong class='orange'>الليالي اللي اتسرقت</strong> من عمر <strong class='orange'>المؤلف والموزع</strong> عشان التلات دقايق دول يطلعوا بالشكل ده.",
+          "ما بتشوفش <strong class='orange'>التركيز</strong> ولا التفاصيل الصغيرة اللي بتاخد ساعات عشان <strong class='orange'>نغمة واحدة</strong> تنزل في مكانها الصح وتوصل <strong class='orange'>الإحساس المطلوب</strong>.",
+          "الغريب بقى إن الواحد ما بيحسش ب<strong class='orange'>قيمة التعب</strong> ده كله ولا بجمال اللي كان بيحصل طول الليل غير في <strong class='orange'>لحظة واحدة بس</strong>.",
+          "اللحظة اللي <strong class='orange'>بتكتمل فيها الرؤية</strong> و<strong class='orange'>الطبخة الموسيقية تستوي</strong> بالمقادير اللي كانت في إحساسك وخيالك من أول ثانية.",
+          "لما تدوس بلاي وتسمع العمل كامل في الآخر وتلاقيه طالع <strong class='orange'>زي ما روحك كانت شايفاه بالظبط</strong> بتحس ب<strong class='orange'>متعة ما تتوصفش</strong>.",
+          "ساعتها بس <strong class='orange'>بتبتسم</strong> وبتنسى كل تعب وبتنسى كل ساعة راحت من عمرك <strong class='orange'>قدام الشاشة والمزيكا</strong>.",
+          {closing: "وبتكتشف إن الوقت اللي اتسرق منك <strong class='orange'>ما راحش هدر</strong> ده <strong class='orange'>اتحول لروح ونغمة</strong> <strong class='orange'>هتعيش مع الناس سنين طويلة</strong>."}
+        ],
+        en: [
+          "There is something in <strong class='orange'>composing and arranging music</strong> that many people outside the field may not be aware of, and that is that this craft <strong class='orange'>steals your lifetime</strong>.",
+          "I do not mean that it steals it in a bad sense, but it literally <strong class='orange'>snatches time away</strong> from you while you are not even aware.",
+          "You might sit in the studio at nine or ten at night, with nothing on your mind but trying a <strong class='orange'>small melodic phrase</strong> or shaping an <strong class='orange'>arrangement idea</strong> in your imagination.",
+          "You merge with the instruments and <strong class='orange'>live inside the notes</strong>, and suddenly you raise your eyes to find that <strong class='orange'>daylight has broken</strong> and it is seven or eight in the morning.",
+          "Long hours have passed, and you literally do not know how or when they passed, because you were in a <strong class='orange'>completely different world</strong>, <strong class='orange'>outside all reckoning of clock and time</strong>.",
+          "People hear the song or the piece in three or four minutes, but they do not see <strong class='orange'>the nights that were stolen</strong> from the life of <strong class='orange'>the composer and the arranger</strong> so that those three minutes could come out the way they did.",
+          "They do not see the <strong class='orange'>concentration</strong>, nor the small details that take hours so that <strong class='orange'>a single note</strong> lands in its right place and delivers <strong class='orange'>the intended feeling</strong>.",
+          "The strange thing is that you do not feel <strong class='orange'>the worth of all that effort</strong>, nor the beauty of what was happening all night long, except in <strong class='orange'>one single moment</strong>.",
+          "The moment when <strong class='orange'>the vision is complete</strong> and <strong class='orange'>the musical dish is cooked</strong> with the very ingredients that were in your feeling and imagination from the first second.",
+          "When you press play and hear the work complete at the end, and find it coming out <strong class='orange'>exactly as your soul had seen it</strong>, you feel a <strong class='orange'>joy beyond description</strong>.",
+          "Only then do you <strong class='orange'>smile</strong> and forget all the tiredness and every hour that slipped from your life <strong class='orange'>before the screen and the music</strong>.",
+          {closing: "And you discover that the time stolen from you <strong class='orange'>did not go to waste</strong>; it <strong class='orange'>turned into a soul and a melody</strong> that <strong class='orange'>will live with people for long years</strong>."}
+        ]
+      }
+    },
     {
       id: "when-melody-becomes-a-homeland",
       category: "music",
@@ -152,15 +211,16 @@
     return meta;
   }
   function artReadBtn(article){
-    var btn = el("button", "art-read");
-    btn.type = "button";
+    var btn = el("a", "art-read");
+    btn.href = core.articlePageUrl
+      ? core.articlePageUrl(article.id)
+      : "assets/articles/" + article.id + ".html";
     btn.appendChild(el("span", null, ART_STR[lang].read));
     btn.insertAdjacentHTML("beforeend",
       '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
       'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M5 12h14M13 6l6 6-6 6"/></svg>');
     btn.setAttribute("aria-label", ART_STR[lang].read + ": " + artPlain(artText(article.title)));
-    btn.addEventListener("click", function(){ openReader(article, btn); });
     return btn;
   }
   function artShareBtn(article, overPhoto){
@@ -332,7 +392,7 @@
     end.appendChild(el("i"));
     readerArticle.appendChild(end);
     /* This article's own title and description while it is open;
-       its static share page carries the same meta for crawlers */
+       its standalone page carries the same meta for crawlers */
     applyMeta(artPlain(artText(article.title)) + " — " + SHARE_STR[lang].site,
               artPlain(artText(article.excerpt)),
               article.image ? SITE_URL + article.image : null,
