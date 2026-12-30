@@ -10,9 +10,10 @@
 <meta name="robots" content="index, follow" />
 <meta name="author" content="الموسيقار د. سامر عبدالشافي" />
 <meta name="theme-color" content="#0a0a0b" />
-<!-- Share preview (Facebook, WhatsApp, X, …): this work's own
-     photo, title and description. Human visitors are forwarded
-     to the work alone on its light page inside the site. -->
+<!-- Share preview (Facebook, WhatsApp, X, …): this page's own
+     photo, title and description. This is a real standalone
+     light page: it opens and plays by itself, without loading
+     the whole site. -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="الموسيقار د. سامر عبدالشافي" />
 <meta property="og:title" content="أغنية ميلاد - ٢٠٢٧ — الموسيقار د. سامر عبدالشافي" />
@@ -28,6 +29,10 @@
 <meta name="twitter:description" content="«أغنية ميلاد - ٢٠٢٧» — لحن وتوزيع، ميكس وماستر: الموسيقار د. سامر عبدالشافي." />
 <meta name="twitter:image" content="https://samers.me/assets/work-birthday-song-2027.jpg" />
 <meta name="twitter:image:alt" content="غلاف «أغنية ميلاد - ٢٠٢٧»" />
+<link rel="icon" type="image/png" sizes="192x192" data-asset-href="favicon-two-tone-192.png" href="../favicon-two-tone-192.png" />
+<link rel="icon" type="image/png" sizes="64x64" data-asset-href="favicon-two-tone-64.png" href="../favicon-two-tone-64.png" />
+<link rel="icon" type="image/png" sizes="32x32" data-asset-href="favicon-two-tone-32.png" href="../favicon-two-tone-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" data-asset-href="favicon-two-tone-180.png" href="../favicon-two-tone-180.png" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,39 +52,525 @@
   }
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#0a0a0b;color:#f5f3ef;font-family:"Cairo",system-ui,sans-serif;
-    min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
-  .card{width:min(680px,100%);border:1px solid #26262b;border-radius:20px;overflow:hidden;background:#121214}
-  .card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
-  .body{padding:26px 28px 30px}
-  h1{margin:0;font-size:clamp(26px,5vw,36px);font-weight:900;line-height:1.4}
-  p{margin:10px 0 0;color:#a8a5a0;font-size:17px;line-height:1.8}
-  a.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:24px;
-    padding:12px 32px;border-radius:999px;background:#ff5a00;color:#140800;
-    font-weight:900;font-size:17px;text-decoration:none;min-height:28px}
+  :root{--black:#0a0a0b;--coal:#121214;--panel:#17171a;--line:#26262b;
+    --white:#f5f3ef;--grey:#a8a5a0;--orange:#ff5a00;--orange2:#ff7a1f;--radius:20px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--black);color:var(--white);
+    font-family:"Cairo",system-ui,sans-serif;font-size:18px;line-height:1.75;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  ::selection{background:var(--orange);color:#000}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit}
+  button{min-height:44px}
+  .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+  p{text-wrap:pretty}
+  .orange{color:var(--orange)}
+  /* Top bar: same identity as the site nav / reader bar */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.88);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .logo{display:inline-flex;align-items:center;gap:11px;flex:none;font-size:26px;
+    letter-spacing:.03em;line-height:1;padding:6px 0;white-space:nowrap;font-weight:900}
+  .logo-img{height:42px;width:auto;flex:none}
+  .logo-name{display:inline-flex;flex-wrap:nowrap;gap:.32em;white-space:nowrap}
+  html[lang="ar"] .logo-name{direction:rtl}
+  .lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;
+    padding:9px 20px;border-radius:999px;font-weight:900;font-size:16px;line-height:1;
+    border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--white);
+    cursor:pointer;transition:border-color .3s,color .3s,transform .25s;min-height:44px}
+  .lang-btn:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+  .lang-btn .globe{width:18px;height:18px;flex:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:13px 30px;border-radius:999px;font-weight:800;font-size:17px;
+    border:2px solid var(--orange);cursor:pointer;min-height:52px;text-align:center;
+    transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+  .btn-solid{background:var(--orange);color:#140800}
+  .btn-solid:hover{background:var(--orange2);transform:translateY(-3px);box-shadow:0 14px 34px rgba(255,90,0,.35)}
+  .share-btn{display:inline-flex;align-items:center;gap:6px;flex:none;
+    min-height:0;height:28px;padding:0 13px;border-radius:999px;
+    border:1.5px solid rgba(255,90,0,.55);background:rgba(10,10,11,.55);
+    color:#f0ede7;font-weight:800;font-size:13.5px;line-height:1;cursor:pointer;
+    backdrop-filter:blur(6px);transition:border-color .3s,color .3s,background .3s,transform .25s}
+  .share-btn svg{width:14px;height:14px;flex:none}
+  .share-btn:hover{border-color:var(--orange);color:var(--orange);background:rgba(255,90,0,.12);transform:translateY(-1px)}
+  .share-btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .share-btn--over{position:absolute;top:14px;inset-inline-end:14px;z-index:3}
+  .share-toast{position:fixed;z-index:120;left:50%;transform:translate(-50%,16px);
+    bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--orange);color:#160a00;font-weight:900;font-size:16px;
+    padding:12px 28px;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+  .share-toast.show{opacity:1;transform:translate(-50%,0)}
+  /* Isolated work view, as on the site */
+  .work-view{padding:56px 0 90px;background:
+      radial-gradient(900px 520px at 12% 0%,rgba(255,90,0,.12),transparent 60%),
+      linear-gradient(180deg,#101012,#0a0a0b 70%)}
+  .sec-kicker{color:var(--orange);font-weight:900;font-size:16px;margin:0 0 22px}
+  .work-feature{position:relative;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;background:var(--coal);display:flex;flex-direction:column;
+    width:min(920px,100%);margin-inline:auto;transition:border-color .35s}
+  .work-feature:hover{border-color:rgba(255,90,0,.55)}
+  .video-slot{position:relative;background:#000}
+  .video-facade{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;
+    cursor:pointer;background:#000;overflow:hidden}
+  .video-facade img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+  .video-facade:hover img{transform:scale(1.03);filter:brightness(1.06)}
+  .video-facade::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 34%,transparent 62%,rgba(0,0,0,.42))}
+  .video-facade:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+  .video-play{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:80px;height:80px;border-radius:50%;background:var(--orange);color:#160a00;
+    display:grid;place-items:center;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 10px rgba(255,90,0,.22);
+    transition:transform .3s,background .3s,box-shadow .3s}
+  .video-facade:hover .video-play{transform:translate(-50%,-50%) scale(1.08);background:var(--orange2);
+    box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 16px rgba(255,90,0,.16)}
+  .video-play svg{margin-inline-start:5px}
+  .video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+  .work-cover{position:relative;background:#000}
+  .work-cover img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .work-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:14px 24px;
+    flex-wrap:wrap;flex:1;padding:24px 26px 26px}
+  .work-meta h1{margin:0;font-size:clamp(26px,2.8vw,34px);font-weight:900;line-height:1.35;text-wrap:balance}
+  .work-desc{margin:10px 0 0;color:#d8d4cc;font-size:17px;max-width:44em}
+  .work-credit{margin:8px 0 0;color:var(--grey);font-size:16.5px}
+  .work-credit + .work-credit{margin-top:3px}
+  .work-credit strong{color:var(--white);font-weight:800}
+  .work-type{flex:none;border:1.5px solid var(--orange);color:var(--orange);border-radius:999px;
+    padding:6px 20px;font-weight:900;font-size:16px;line-height:1.6;margin-top:6px}
+  .work-types{flex:none;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;
+    margin-top:6px;margin-inline-start:auto;max-width:100%}
+  .work-types .work-type{margin-top:0;white-space:nowrap;
+    font-size:clamp(10.5px,3.2vw,16px);padding-inline:clamp(9px,2.8vw,20px)}
+  /* Audio player, as on the site */
+  .audio-slot{flex:1;display:flex;flex-direction:column;gap:14px;padding:26px;
+    background:radial-gradient(420px 300px at 80% 0%,rgba(255,90,0,.20),transparent 65%),
+      linear-gradient(200deg,#1a1a1e,#0c0c0e 72%)}
+  .audio-track{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:16px;
+    background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;
+    padding:14px 18px;transition:border-color .35s,background .35s}
+  .audio-track:hover{border-color:rgba(255,90,0,.45)}
+  .audio-track.playing{border-color:var(--orange);background:rgba(255,90,0,.07)}
+  .audio-play{flex:none;width:52px;height:52px;border-radius:50%;cursor:pointer;
+    border:2px solid var(--orange);background:rgba(10,10,11,.45);color:var(--orange);
+    display:grid;place-items:center;transition:background .3s,color .3s,transform .25s,box-shadow .3s}
+  .audio-play:hover{background:var(--orange);color:#160a00;transform:scale(1.06)}
+  .audio-play:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .audio-play svg{width:22px;height:22px}
+  .audio-play .icon-play{margin-inline-start:3px}
+  .audio-play .icon-pause{display:none}
+  .audio-track.playing .audio-play{background:var(--orange);color:#160a00;box-shadow:0 0 0 7px rgba(255,90,0,.18)}
+  .audio-track.playing .icon-play{display:none}
+  .audio-track.playing .icon-pause{display:block}
+  .audio-body{flex:1 1 220px;min-width:0}
+  .audio-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .audio-title{margin:0;font-size:18px;font-weight:900;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .audio-track.playing .audio-title{color:var(--orange)}
+  .audio-time{flex:none;color:var(--grey);font-size:14px;font-weight:700;
+    font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+  .audio-seek{--p:0%;display:block;width:100%;height:24px;min-height:24px;margin:4px 0 0;padding:0;
+    border:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;
+    background-image:linear-gradient(90deg,var(--orange) var(--p),rgba(255,255,255,.15) var(--p));
+    background-size:100% 6px;background-position:center;background-repeat:no-repeat;border-radius:99px}
+  .audio-seek::-webkit-slider-runnable-track{height:6px;background:transparent;border-radius:99px}
+  .audio-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:17px;height:17px;
+    margin-top:-5.5px;border-radius:50%;background:var(--orange);border:2.5px solid #160a00;
+    box-shadow:0 2px 10px rgba(0,0,0,.55);transition:transform .2s}
+  .audio-seek:hover::-webkit-slider-thumb,.audio-seek:focus-visible::-webkit-slider-thumb{transform:scale(1.2)}
+  .audio-seek::-moz-range-track{height:6px;background:rgba(255,255,255,.15);border-radius:99px}
+  .audio-seek::-moz-range-progress{height:6px;background:var(--orange);border-radius:99px}
+  .audio-seek::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--orange);
+    border:2.5px solid #160a00;box-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .audio-seek:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .share-btn--track{flex:none;align-self:center;margin-inline-start:auto}
+  .work-view-actions{display:flex;justify-content:center;margin-top:36px}
+  .suggested-title{margin:64px 0 26px;font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.35}
+  .suggested-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .suggest-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;background:var(--coal);transition:transform .35s,border-color .35s}
+  .suggest-card:hover{transform:translateY(-6px);border-color:rgba(255,90,0,.55)}
+  .suggest-card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .suggest-cover{aspect-ratio:16/9;background:#000;overflow:hidden}
+  .suggest-cover img{width:100%;height:100%;object-fit:cover}
+  .suggest-cover--audio{display:grid;place-items:center;
+    background:radial-gradient(320px 220px at 80% 0%,rgba(255,90,0,.25),transparent 65%),
+      linear-gradient(200deg,#1a1a1e,#0c0c0e 72%)}
+  .suggest-cover--audio img{width:min(220px,70%);height:auto;object-fit:contain}
+  .suggest-body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px}
+  .suggest-body h3{margin:0;font-size:21px;font-weight:900;line-height:1.45}
+  .suggest-type{margin:0;color:var(--orange);font-weight:800;font-size:15.5px}
+  /* Article reading view, as on the site */
+  .reader-back{display:inline-flex;align-items:center;gap:10px;padding:9px 22px;border-radius:999px;
+    border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:var(--white);
+    font-weight:900;font-size:16px;line-height:1.5;cursor:pointer;transition:border-color .3s,color .3s}
+  .reader-back:hover{border-color:var(--orange);color:var(--orange)}
+  html[dir="rtl"] .reader-back svg{transform:scaleX(-1)}
+  .reader-article{max-width:820px;margin-inline:auto;padding-top:clamp(40px,6vw,72px);
+    padding-bottom:clamp(64px,9vw,110px)}
+  .art-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;
+    color:var(--grey);font-weight:700;font-size:15px}
+  .art-cat{color:var(--orange);border:1.5px solid rgba(255,90,0,.55);border-radius:999px;
+    padding:2px 16px;font-weight:900;font-size:14.5px;line-height:1.7}
+  .art-date{display:inline-flex;align-items:center;gap:8px}
+  .art-date::before{content:"";width:7px;height:7px;background:var(--orange);transform:rotate(45deg);flex:none}
+  .reader-article h1{margin:22px 0 0;font-size:clamp(34px,5.4vw,56px);font-weight:900;line-height:1.35;text-wrap:balance}
+  .reader-subtitle{margin:14px 0 0;color:var(--orange);font-weight:900;
+    font-size:clamp(21px,3vw,27px);line-height:1.6}
+  .art-byline{display:flex;align-items:center;gap:14px;color:#d8d4cc;font-weight:800;font-size:16px}
+  .art-byline img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 18%;
+    border:2px solid var(--orange)}
+  .reader-rule{width:84px;height:4px;border-radius:99px;background:var(--orange);margin:30px 0}
+  .reader-inline{float:right;width:min(300px,42%);margin:8px 0 22px 32px;border-radius:var(--radius);
+    overflow:hidden;border:1px solid rgba(255,90,0,.55);background:var(--coal);
+    box-shadow:0 24px 54px rgba(0,0,0,.45)}
+  html[dir="rtl"] .reader-inline{float:left;margin:8px 32px 22px 0}
+  .reader-inline img{width:100%;height:auto}
+  .reader-inline figcaption{padding:12px 18px;color:var(--grey);font-weight:700;font-size:15px;
+    line-height:1.7;text-align:center}
+  .reader-quote,.reader-body p.reader-closing{clear:both}
+  .reader-body p{margin:0 0 26px;color:#e3dfd7;font-size:20px;line-height:2.05}
+  .reader-body p:first-child{font-size:22px;color:var(--white);font-weight:600}
+  .reader-body strong.orange{font-weight:900}
+  .reader-quote{margin:44px 0;padding:38px clamp(20px,5vw,56px);text-align:center;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    font-size:clamp(25px,3.6vw,34px);font-weight:900;line-height:1.75;color:var(--white)}
+  .reader-quote::before{content:"";display:block;width:11px;height:11px;margin:0 auto 22px;
+    background:var(--orange);transform:rotate(45deg)}
+  .reader-body p.reader-closing{font-size:21.5px;color:var(--white);font-weight:700}
+  .reader-end{display:flex;align-items:center;gap:16px;margin-top:52px;color:var(--grey);font-weight:800}
+  .reader-end::before,.reader-end::after{content:"";height:1px;flex:1;background:var(--line)}
+  .reader-end i{width:9px;height:9px;background:var(--orange);transform:rotate(45deg);flex:none}
+  /* Footer */
+  footer{border-top:1px solid var(--line);
+    padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-logo{text-align:center;margin-bottom:30px}
+  .foot-logo img{height:clamp(96px,13vw,128px);width:auto;margin-inline:auto}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+    color:var(--grey);font-size:16px}
+  .foot-in .logo{color:var(--white);gap:0;font-size:26px}
+  .foot-in .logo b{color:var(--orange);font-weight:400}
+  .social-row{display:flex;flex-wrap:wrap;gap:12px}
+  .social-row--footer{justify-content:center;margin-top:30px}
+  .social-link{width:44px;height:44px;flex:none;border:1.5px solid var(--line);border-radius:50%;
+    display:grid;place-items:center;color:var(--white);background:rgba(255,255,255,.03);
+    transition:color .3s,border-color .3s,background .3s,transform .25s,box-shadow .3s}
+  .social-link svg{width:20px;height:20px;flex:none}
+  .social-link svg.tiktok{width:18px;height:18px}
+  .social-link:hover{color:var(--orange);border-color:rgba(255,90,0,.65);background:rgba(255,90,0,.08);
+    transform:translateY(-3px);box-shadow:0 0 0 4px rgba(255,90,0,.12),0 10px 24px rgba(255,90,0,.18)}
+  .social-link:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  @media (max-width:1020px){.suggested-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:860px){body{font-size:17px}.work-view{padding-top:40px}}
+  @media (max-width:640px){
+    .suggested-grid{grid-template-columns:1fr}
+    .suggest-card{flex-direction:row;align-items:stretch}
+    .suggest-cover{flex:none;width:132px;aspect-ratio:auto}
+    .suggest-body{justify-content:center;padding:16px 18px}
+    .suggest-body h3{font-size:18.5px}
+    .reader-inline,html[dir="rtl"] .reader-inline{float:none;width:min(280px,80vw);margin:4px auto 32px}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 32px)}
+    .work-meta{padding:22px 22px 24px}
+    .audio-slot{padding:20px;gap:12px}
+    .audio-track{gap:13px;padding:12px 15px}
+    .audio-play{width:48px;height:48px}
+    .audio-title{font-size:16.5px}
+    .audio-time{font-size:13px}
+    .reader-body p{font-size:18.5px;line-height:1.95}
+    .reader-body p:first-child{font-size:20px}
+    .reader-back{padding:8px 17px;font-size:15px}
+    .video-play{width:72px;height:72px}
+    .logo{font-size:21px;gap:8px}
+    .logo-img{height:35px}
+    .lang-btn{padding:9px 13px;font-size:15px}
+    .foot-in{justify-content:center;text-align:center}
+  }
+  @media (max-width:520px){
+    .topbar .logo{font-size:15px}
+    .topbar .logo-img{height:32px}
+    .lang-btn .globe{display:none}
+    .lang-btn{padding-inline:11px}
+    .topbar-in{gap:10px}
+    .reader-back{padding:9px 16px;font-size:15px}
+  }
+  @media (max-width:400px){
+    .topbar-in{gap:7px}
+    .topbar .logo{font-size:13px}
+    .logo{gap:6px}
+    .logo-img{height:26px}
+    .lang-btn{padding:8px}
+    .reader-back{padding:8px 12px;font-size:14.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+  }
 </style>
-<script>
-  /* Forward to this work alone inside the site. On samers.me the
-     address is the site root; in a preview copy it is the
-     index.html two folders up. Crawlers read the meta above. */
-  (function(){
-    var target = "#/works/birthday-song-2027";
-    if (/(^|\.)samers\.me$/.test(location.hostname))
-      location.replace("https://samers.me/" + target);
-    else
-      location.replace("../../index.html" + target);
-  })();
-</script>
 </head>
 <body>
-  <main class="card">
-    <img src="https://samers.me/assets/work-birthday-song-2027.jpg" alt="غلاف «أغنية ميلاد - ٢٠٢٧»" />
-    <div class="body">
-      <h1>أغنية ميلاد - ٢٠٢٧</h1>
-      <p>«أغنية ميلاد - ٢٠٢٧» — لحن وتوزيع، ميكس وماستر: الموسيقار د. سامر عبدالشافي.</p>
-      <a class="btn" href="../../index.html#/works/birthday-song-2027">تشغيل العمل</a>
-    </div>
-  </main>
+<script>window.__PAGE__ = {"ar": {"title": "أغنية ميلاد - ٢٠٢٧ — الموسيقار د. سامر عبدالشافي", "desc": "«أغنية ميلاد - ٢٠٢٧» — لحن وتوزيع، ميكس وماستر: الموسيقار د. سامر عبدالشافي."}, "en": {"title": "Birthday Song - 2027 — Musician Dr. Samer Abdelshafy", "desc": "Birthday Song - 2027 — Melody, arrangement, mixing and mastering: Musician Dr. Samer Abdelshafy."}};</script>
+<header class="topbar"><div class="wrap topbar-in"><a class="logo" data-home="" href="../../index.html" dir="ltr"><img class="logo-img" data-asset="logo-two-tone-128.png" src="../logo-two-tone-128.png" alt="" aria-hidden="true" decoding="async"><span class="logo-name" data-ar="&lt;span&gt;د.&amp;nbsp;سامر&lt;/span&gt; &lt;span&gt;عبدالشافي&lt;/span&gt;" data-en="&lt;span&gt;Dr.&amp;nbsp;Samer&lt;/span&gt; &lt;span&gt;Abdelshafy&lt;/span&gt;"><span>د.&nbsp;سامر</span> <span>عبدالشافي</span></span></a><button type="button" class="lang-btn" id="langBtn" aria-label="Switch to English"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.7 2.6 4 5.9 4 9.5s-1.3 6.9-4 9.5c-2.7-2.6-4-5.9-4-9.5s1.3-6.9 4-9.5z"/></svg><span id="langBtnText">EN</span></button></div></header><main class="work-view"><div class="wrap"><p class="sec-kicker" data-ar="الأعمال" data-en="Works">الأعمال</p><article class="work-feature"><div class="video-slot"><button type="button" class="video-facade" data-video="HfoVTlWGJ2A" data-title-ar="أغنية ميلاد - ٢٠٢٧ — الموسيقار د. سامر عبدالشافي" data-title-en="Birthday Song - 2027 — Musician Dr. Samer Abdelshafy" data-ar-aria="تشغيل أغنية ميلاد - ٢٠٢٧" data-en-aria="Play Birthday Song - 2027" aria-label="تشغيل أغنية ميلاد - ٢٠٢٧"><img data-asset="work-birthday-song-2027.jpg" src="../work-birthday-song-2027.jpg" data-ar-alt="غلاف «أغنية ميلاد - ٢٠٢٧»" data-en-alt="Cover artwork of Birthday Song - 2027" alt="غلاف «أغنية ميلاد - ٢٠٢٧»" fetchpriority="high" decoding="async"><span class="video-play" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><div class="work-meta"><div><h1 data-ar="أغنية ميلاد - ٢٠٢٧" data-en="Birthday Song - 2027">أغنية ميلاد - ٢٠٢٧</h1><p class="work-desc" data-ar="«أغنية ميلاد - ٢٠٢٧» — لحن وتوزيع، ميكس وماستر: الموسيقار د. سامر عبدالشافي." data-en="Birthday Song - 2027 — Melody, arrangement, mixing and mastering: Musician Dr. Samer Abdelshafy.">«أغنية ميلاد - ٢٠٢٧» — لحن وتوزيع، ميكس وماستر: الموسيقار د. سامر عبدالشافي.</p><p class="work-credit" data-ar="لحن وتوزيع، ميكس وماستر: &lt;strong&gt;الموسيقار&amp;nbsp;د.&amp;nbsp;سامر&amp;nbsp;عبدالشافي&lt;/strong&gt;" data-en="Melody, arrangement, mixing and mastering: &lt;strong&gt;Musician Dr. Samer Abdelshafy&lt;/strong&gt;">لحن وتوزيع، ميكس وماستر: <strong>الموسيقار&nbsp;د.&nbsp;سامر&nbsp;عبدالشافي</strong></p></div><span class="work-type" data-ar="أغنية" data-en="Song">أغنية</span></div><button type="button" class="share-btn share-btn--over" data-share-url="https://samers.me/works/birthday-song-2027.html" data-share-name-ar="أغنية ميلاد - ٢٠٢٧" data-share-name-en="Birthday Song - 2027" data-share-title-ar="أغنية ميلاد - ٢٠٢٧ — الموسيقار د. سامر عبدالشافي" data-share-title-en="Birthday Song - 2027 — Musician Dr. Samer Abdelshafy" data-share-text-ar="«أغنية ميلاد - ٢٠٢٧» — لحن وتوزيع، ميكس وماستر: الموسيقار د. سامر عبدالشافي." data-share-text-en="Birthday Song - 2027 — Melody, arrangement, mixing and mastering: Musician Dr. Samer Abdelshafy." aria-label="نشر: أغنية ميلاد - ٢٠٢٧"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg><span class="share-label">نشر</span></button></article><div class="work-view-actions"><a class="btn btn-solid" data-home="#works" href="../../index.html#works" data-ar="كل الأعمال" data-en="All Works">كل الأعمال</a></div><h2 class="suggested-title" data-ar="أعمال مقترحة" data-en="Suggested Works">أعمال مقترحة</h2><div class="suggested-grid"><a class="suggest-card" href="ersem-tomohak.html"><div class="suggest-cover"><img data-asset="work-ersem-tomohak.jpg" src="../work-ersem-tomohak.jpg" data-ar-alt="غلاف أغنية «إرسم طموحك»" data-en-alt="Cover artwork of the song Ersem Tomohak" alt="غلاف أغنية «إرسم طموحك»" loading="lazy" decoding="async"></div><div class="suggest-body"><h3 data-ar="إرسم طموحك" data-en="Ersem Tomohak">إرسم طموحك</h3><p class="suggest-type" data-ar="أغنية" data-en="Song">أغنية</p></div></a><a class="suggest-card" href="heera.html"><div class="suggest-cover"><img data-asset="work-heera.jpg" src="../work-heera.jpg" data-ar-alt="غلاف «حيرة - موسيقى تصويرية»" data-en-alt="Cover artwork of Heera - Film Score" alt="غلاف «حيرة - موسيقى تصويرية»" loading="lazy" decoding="async"></div><div class="suggest-body"><h3 data-ar="حيرة - موسيقى تصويرية" data-en="Heera - Film Score">حيرة - موسيقى تصويرية</h3><p class="suggest-type" data-ar="موسيقى تصويرية" data-en="Film Score">موسيقى تصويرية</p></div></a><a class="suggest-card" href="hadarat-al-ajdad.html"><div class="suggest-cover"><img data-asset="work-hadarat-al-ajdad.jpg" src="../work-hadarat-al-ajdad.jpg" data-ar-alt="غلاف «حضارة الأجداد»" data-en-alt="Cover artwork of Civilization of the Ancestors" alt="غلاف «حضارة الأجداد»" loading="lazy" decoding="async"></div><div class="suggest-body"><h3 data-ar="حضارة الأجداد" data-en="Civilization of the Ancestors">حضارة الأجداد</h3><p class="suggest-type" data-ar="موسيقى تصويرية" data-en="Film Score">موسيقى تصويرية</p></div></a></div></div></main><footer><div class="wrap foot-logo"><img data-asset="logo-two-tone-320.png" src="../logo-two-tone-320.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="wrap foot-in"><a class="logo" data-home="" href="../../index.html" dir="ltr" data-ar="سامر&lt;b&gt;.&lt;/b&gt;" data-en="SAMER&lt;b&gt;.&lt;/b&gt;">سامر<b>.</b></a><span data-ar="© الموسيقار&amp;nbsp;د.&amp;nbsp;سامر&amp;nbsp;عبدالشافي — samers.me" data-en="© Musician&amp;nbsp;Dr.&amp;nbsp;Samer&amp;nbsp;Abdelshafy — samers.me">© الموسيقار&nbsp;د.&nbsp;سامر&nbsp;عبدالشافي — samers.me</span><span data-ar="موزع ومؤلف موسيقي، مهندس صوت، ملحن، مطرب، معلّق&amp;nbsp;صوتي&amp;nbsp;(Voice&amp;nbsp;Over)" data-en="Music arranger and composer, sound engineer, composer, singer, voice-over artist">موزع ومؤلف موسيقي، مهندس صوت، ملحن، مطرب، معلّق&nbsp;صوتي&nbsp;(Voice&nbsp;Over)</span></div><div class="wrap"><div class="social-row social-row--footer"><a class="social-link" href="https://www.instagram.com/samer.a.shafy/" target="_blank" rel="noopener" data-ar-aria="إنستجرام د. سامر عبدالشافي (يفتح في تاب جديد)" data-en-aria="Dr. Samer Abdelshafy on Instagram (opens in a new tab)" aria-label="إنستجرام د. سامر عبدالشافي (يفتح في تاب جديد)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor" stroke="none"/></svg></a><a class="social-link" href="https://www.facebook.com/samer.a.shafy/" target="_blank" rel="noopener" data-ar-aria="فيسبوك د. سامر عبدالشافي (يفتح في تاب جديد)" data-en-aria="Dr. Samer Abdelshafy on Facebook (opens in a new tab)" aria-label="فيسبوك د. سامر عبدالشافي (يفتح في تاب جديد)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a class="social-link" href="https://www.youtube.com/@SamerAbdelshafy" target="_blank" rel="noopener" data-ar-aria="يوتيوب د. سامر عبدالشافي (يفتح في تاب جديد)" data-en-aria="Dr. Samer Abdelshafy on YouTube (opens in a new tab)" aria-label="يوتيوب د. سامر عبدالشافي (يفتح في تاب جديد)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.8"/><path d="M10.2 9.3v5.4L15 12z" fill="currentColor" stroke="none"/></svg></a><a class="social-link" href="https://www.tiktok.com/@samershafy" target="_blank" rel="noopener" data-ar-aria="تيك توك د. سامر عبدالشافي (يفتح في تاب جديد)" data-en-aria="Dr. Samer Abdelshafy on TikTok (opens in a new tab)" aria-label="تيك توك د. سامر عبدالشافي (يفتح في تاب جديد)"><svg class="tiktok" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a></div></div></footer><script>
+(function(){
+  "use strict";
+  /* This page stands alone: it never loads the whole site.
+     Pictures and audio are separate files in assets/. The same
+     file is served from assets/works|articles/ in the preview
+     copy and from works|articles/ on samers.me, so asset and
+     home paths are resolved from where the page actually is. */
+  var inAssets = /\/assets\/(works|articles)\//.test(location.pathname);
+  var assetPrefix = inAssets ? "../" : "../assets/";
+  document.querySelectorAll("[data-asset]").forEach(function(el){
+    el.src = assetPrefix + el.getAttribute("data-asset");
+  });
+  document.querySelectorAll("[data-asset-href]").forEach(function(el){
+    el.href = assetPrefix + el.getAttribute("data-asset-href");
+  });
+  document.querySelectorAll("[data-home]").forEach(function(el){
+    el.href = (inAssets ? "../../index.html" : "../index.html") + el.getAttribute("data-home");
+  });
+
+  var lang = "ar";
+  var STR = {
+    ar:{share:"نشر", copied:"اتنسخ اللينك", site:"الموسيقار د. سامر عبدالشافي",
+        btn:"EN", btnAria:"Switch to English", play:"تشغيل ", pause:"إيقاف "},
+    en:{share:"Share", copied:"Link copied", site:"Musician Dr. Samer Abdelshafy",
+        btn:"عربي", btnAria:"التبديل إلى العربية", play:"Play ", pause:"Pause "}
+  };
+  var toast = null, toastTimer = null;
+  function showToast(){
+    if (!toast){
+      toast = document.createElement("div");
+      toast.className = "share-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = STR[lang].copied;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
+  }
+  function copyLink(url){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(url).then(showToast, fallback);
+    else fallback();
+  }
+  function shareItem(data){
+    if (navigator.share){
+      navigator.share(data).catch(function(err){
+        if (!err || err.name !== "AbortError") copyLink(data.url);
+      });
+    } else copyLink(data.url);
+  }
+  document.querySelectorAll("[data-share-url]").forEach(function(btn){
+    btn.addEventListener("click", function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      shareItem({
+        title: btn.getAttribute(lang === "en" ? "data-share-title-en" : "data-share-title-ar"),
+        text: btn.getAttribute(lang === "en" ? "data-share-text-en" : "data-share-text-ar") || "",
+        url: btn.getAttribute("data-share-url")
+      });
+    });
+  });
+
+  /* Video facade: swap in the embedded player, in place */
+  document.querySelectorAll(".video-facade").forEach(function(facade){
+    facade.addEventListener("click", function(){
+      document.querySelectorAll(".audio-track audio").forEach(function(a){ a.pause(); });
+      var frame = document.createElement("iframe");
+      frame.className = "video-frame";
+      var facebookVideo = facade.getAttribute("data-facebook-video");
+      frame.src = facebookVideo
+        ? "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(facebookVideo) + "&show_text=false"
+        : "https://www.youtube-nocookie.com/embed/" + facade.getAttribute("data-video") + "?autoplay=1&rel=0";
+      frame.title = facade.getAttribute(lang === "en" ? "data-title-en" : "data-title-ar");
+      frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+      frame.setAttribute("allow", facebookVideo
+        ? "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+        : "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
+      frame.setAttribute("allowfullscreen", "");
+      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      facade.parentNode.replaceChild(frame, facade);
+      frame.focus();
+    });
+  });
+
+  /* Audio player: one track at a time, seek bar and time.
+     Nothing downloads before play is pressed (preload="none");
+     if direct playback stalls, the same file is fetched and
+     played from an audio/mpeg Blob URL instead. */
+  var audioTracks = document.querySelectorAll(".audio-track");
+  function fmtTime(sec){
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function refreshAudioLabels(){
+    audioTracks.forEach(function(track){
+      var audio = track.querySelector("audio");
+      var title = track.getAttribute(lang === "en" ? "data-title-en" : "data-title-ar");
+      track.querySelector(".audio-play").setAttribute("aria-label",
+        (audio && !audio.paused ? STR[lang].pause : STR[lang].play) + title);
+    });
+  }
+  var lastRequestedTrack = null;
+  audioTracks.forEach(function(track){
+    var audio = track.querySelector("audio");
+    var btn = track.querySelector(".audio-play");
+    var seek = track.querySelector(".audio-seek");
+    var time = track.querySelector(".audio-time");
+    var scrubbing = false;
+    var fallbackTotal = (time.textContent.split("/")[1] || "").trim();
+    var blobDone = false, blobLoading = false, stallTimer = null;
+    function fetchBlob(){
+      if (blobDone || blobLoading) return;
+      var fileSrc = audio.getAttribute("src") || "";
+      if (!fileSrc || /^data:/i.test(fileSrc) || /^blob:/i.test(fileSrc)) return;
+      blobLoading = true;
+      fetch(fileSrc).then(function(r){
+        if (!r.ok) throw new Error("audio fetch " + r.status);
+        return r.blob();
+      }).then(function(b){
+        blobLoading = false; blobDone = true;
+        var url = URL.createObjectURL(new Blob([b], {type: "audio/mpeg"}));
+        if (audio.currentTime >= 0.25 && audio.readyState >= 3){
+          URL.revokeObjectURL(url); return;
+        }
+        var wantPlay = lastRequestedTrack === track;
+        var t = audio.currentTime || 0;
+        audio.src = url;
+        audio.preload = "auto";
+        if (t > 0) audio.addEventListener("loadedmetadata", function restore(){
+          audio.removeEventListener("loadedmetadata", restore);
+          try { audio.currentTime = t; } catch (e) {}
+        });
+        if (wantPlay){
+          var p = audio.play();
+          if (p && p.catch) p.catch(function(){});
+        }
+      }).catch(function(){ blobLoading = false; });
+    }
+    function paint(){
+      var dur = isFinite(audio.duration) ? audio.duration : 0;
+      var shown = scrubbing && dur ? (seek.value / 1000) * dur : audio.currentTime;
+      var pct = dur ? (shown / dur) * 100 : 0;
+      if (!scrubbing) seek.value = dur ? Math.round((audio.currentTime / dur) * 1000) : 0;
+      seek.style.setProperty("--p", pct + "%");
+      time.textContent = fmtTime(shown) + " / " + (dur ? fmtTime(dur) : fallbackTotal);
+    }
+    btn.addEventListener("click", function(){
+      if (audio.paused){
+        lastRequestedTrack = track;
+        audioTracks.forEach(function(other){
+          var a = other.querySelector("audio");
+          if (a !== audio) a.pause();
+        });
+        var attempt = audio.play();
+        if (attempt && attempt.catch) attempt.catch(function(){
+          if (lastRequestedTrack === track) fetchBlob();
+        });
+        clearTimeout(stallTimer);
+        stallTimer = setTimeout(function(){
+          if (lastRequestedTrack === track && !audio.paused &&
+              audio.currentTime < 0.25 && audio.readyState < 3) fetchBlob();
+        }, 1600);
+      } else {
+        if (lastRequestedTrack === track) lastRequestedTrack = null;
+        audio.pause();
+      }
+    });
+    audio.addEventListener("error", function(){
+      if (lastRequestedTrack === track) fetchBlob();
+    }, true);
+    audio.addEventListener("play", function(){
+      track.classList.add("playing"); refreshAudioLabels();
+    });
+    audio.addEventListener("pause", function(){
+      track.classList.remove("playing"); refreshAudioLabels();
+    });
+    audio.addEventListener("ended", function(){
+      track.classList.remove("playing");
+      audio.currentTime = 0; paint(); refreshAudioLabels();
+    });
+    audio.addEventListener("loadedmetadata", paint);
+    audio.addEventListener("durationchange", paint);
+    audio.addEventListener("timeupdate", paint);
+    seek.addEventListener("pointerdown", function(){ scrubbing = true; });
+    seek.addEventListener("input", function(){ scrubbing = true; paint(); });
+    seek.addEventListener("change", function(){
+      var ratio = seek.value / 1000;
+      if (isFinite(audio.duration) && audio.duration){
+        audio.currentTime = ratio * audio.duration;
+      } else {
+        fetchBlob();
+        audio.addEventListener("loadedmetadata", function applySeek(){
+          audio.removeEventListener("loadedmetadata", applySeek);
+          if (isFinite(audio.duration) && audio.duration)
+            audio.currentTime = ratio * audio.duration;
+          paint();
+        });
+      }
+      scrubbing = false; paint();
+    });
+    seek.addEventListener("pointerup", function(){ scrubbing = false; });
+  });
+
+  /* Arabic first; EN switches the whole page to English */
+  function setLang(next){
+    lang = next;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    document.querySelectorAll("[data-ar]").forEach(function(el){
+      el.innerHTML = el.getAttribute(lang === "en" ? "data-en" : "data-ar");
+    });
+    document.querySelectorAll("[data-ar-aria]").forEach(function(el){
+      el.setAttribute("aria-label", el.getAttribute(lang === "en" ? "data-en-aria" : "data-ar-aria"));
+    });
+    document.querySelectorAll("[data-ar-alt]").forEach(function(el){
+      el.setAttribute("alt", el.getAttribute(lang === "en" ? "data-en-alt" : "data-ar-alt"));
+    });
+    document.querySelectorAll(".lang-body").forEach(function(el){
+      el.hidden = el.getAttribute("data-lang") !== lang;
+    });
+    document.querySelectorAll(".share-label").forEach(function(span){
+      span.textContent = STR[lang].share;
+    });
+    document.querySelectorAll("[data-share-url]").forEach(function(btn){
+      btn.setAttribute("aria-label", STR[lang].share + ": " +
+        btn.getAttribute(lang === "en" ? "data-share-name-en" : "data-share-name-ar"));
+    });
+    var page = window.__PAGE__ && window.__PAGE__[lang];
+    if (page){
+      document.title = page.title;
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute("content", page.desc);
+    }
+    var langBtn = document.getElementById("langBtn");
+    document.getElementById("langBtnText").textContent = STR[lang].btn;
+    langBtn.setAttribute("aria-label", STR[lang].btnAria);
+    refreshAudioLabels();
+  }
+  document.getElementById("langBtn").addEventListener("click", function(){
+    setLang(lang === "ar" ? "en" : "ar");
+  });
+})();
+</script>
 </body>
 </html>

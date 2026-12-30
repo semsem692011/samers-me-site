@@ -506,10 +506,11 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
     .audio-time{font-size:13px}
   }
 
-  /* Isolated work view: a work opened by its own share link
-     (works/<slug>.html forwards here) shows alone on a light page
-     in the same identity, with كل الأعمال and suggested works
-     below. Normal browsing never sees this view. */
+  /* Isolated work view: the older #/works/<slug> address opens
+     that work alone here in the same identity, with كل الأعمال
+     and suggested works below. The work's own share link is its
+     standalone works/<slug>.html page. Normal browsing never
+     sees this view. */
   body.work-open main{display:none}
   html.route-pending main,html.route-pending footer{visibility:hidden}
   .work-view{padding:128px 0 90px;
@@ -1658,7 +1659,7 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
             <p class="art-subtitle">الموسيقى كحائط صدّ فكري</p>
             <p>الموسيقى ليست ترفًا يُسمع في أوقات الفراغ، ولا مجرد خلفية صوتية لملء الصمت، بل هي <strong class="orange">أسرع طريق مباشر إلى وجدان الإنسان وعقله معًا</strong>.</p>
             <div class="art-byline"><img src="assets/samer-orange.jpg" alt="الموسيقار د. سامر عبدالشافي" loading="lazy" decoding="async"><span>الموسيقار&nbsp;د.&nbsp;سامر&nbsp;عبدالشافي</span></div>
-            <button type="button" class="art-read" aria-label="اقرأ المقالة: حين يصبح اللحن وطنًا"><span>اقرأ المقالة</span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a class="art-read" data-article-link="when-melody-becomes-a-homeland" href="assets/articles/when-melody-becomes-a-homeland.html" aria-label="اقرأ المقالة: حين يصبح اللحن وطنًا"><span>اقرأ المقالة</span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </article>
       </div>
@@ -1829,7 +1830,7 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
      touched, or immediately when a shared link points at a work
      or an article. Bump the version below whenever either chunk
      changes, so a cached copy never pairs with a newer page. */
-  var CHUNK_VERSION = "2026-12-30-2";
+  var CHUNK_VERSION = "2026-12-31-1";
   var modules = {}, moduleLoads = {}, langHooks = [];
   function registerModule(name, api){
     modules[name] = api;
@@ -1868,19 +1869,31 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
        work     https://samers.me/works/waheshny.html
        version  https://samers.me/works/nazar-theme-1.html
        article  https://samers.me/articles/<id>.html
-     A work address is a small static page carrying that work's
-     own share photo, title and description for Facebook and the
-     like; it forwards the visitor to
-     https://samers.me/#/works/<slug>, which opens the work alone
-     on its light page here (كل الأعمال and suggested works
-     below). The article address works the same way, forwarding
-     to #article-<id> in its reader. A new article added to
+     A work address is a real standalone light page: that work
+     alone with its own player, picture, title, description,
+     share photo and كل الأعمال button, opening and playing by
+     itself without loading this whole page. Each Nazar version
+     has its own such page with only its own player. The article
+     address is likewise the article itself on its own page, so
+     its link opens the article at once. A new article added to
      ARTICLES gets its button and deep link automatically from
      its id; a new work or section gets them from its element id,
      and a new audio version from its data-slug. Each new work
-     also needs its static works/<slug>.html share page, and
-     each article its articles/<id>.html share page. */
+     also needs its standalone works/<slug>.html page, and each
+     article its articles/<id>.html page. */
   var SITE_URL = "https://samers.me/";
+  /* Standalone work/article pages live under assets/ in this
+     preview copy and at the site root folders on samers.me. */
+  var onSite = /(^|\.)samers\.me$/.test(location.hostname);
+  function workPageUrl(slug){
+    return (onSite ? "works/" : "assets/works/") + slug + ".html";
+  }
+  function articlePageUrl(id){
+    return (onSite ? "articles/" : "assets/articles/") + id + ".html";
+  }
+  document.querySelectorAll("[data-article-link]").forEach(function(link){
+    link.href = articlePageUrl(link.getAttribute("data-article-link"));
+  });
   var SHARE_STR = {
     ar:{label:"نشر", copied:"اتنسخ اللينك", site:"الموسيقار د. سامر عبدالشافي"},
     en:{label:"Share", copied:"Link copied", site:"Musician Dr. Samer Abdelshafy"}
@@ -2311,6 +2324,7 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
     SITE_URL: SITE_URL, SHARE_STR: SHARE_STR, EN: EN, AR: AR, META: META,
     getLang: function(){ return lang; },
     makeShareBtn: makeShareBtn, applyMeta: applyMeta, setHash: setHash,
+    workPageUrl: workPageUrl, articlePageUrl: articlePageUrl,
     registerModule: registerModule, showToast: showToast
   };
   window.SamerSiteCore = core;
@@ -2403,7 +2417,12 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
     });
   }
   function loadSection(name){
-    loadModule(name).catch(function(){ showLoadError(); });
+    /* Silent: approaching a section must never greet the visitor
+       with a load error. The static article card and its link to
+       the article's own page work whether or not the chunk loads;
+       a failed chunk is only reported on an explicit action, and
+       even then the standalone page is the fallback. */
+    loadModule(name).catch(function(){});
   }
   function routeFromHash(initial){
     var seq = ++routeSeq;
@@ -2420,9 +2439,8 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
         if (grid) scrollToTarget(grid, initial);
       }).catch(function(){
         if (seq !== routeSeq) return;
-        clearRoutePending(); showLoadError();
-        var grid = document.getElementById("works");
-        if (grid) scrollToTarget(grid, initial);
+        clearRoutePending();
+        location.assign(workPageUrl(slug));
       });
       return;
     }
@@ -2438,9 +2456,8 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
         if (section) scrollToTarget(section, initial);
       }).catch(function(){
         if (seq !== routeSeq) return;
-        clearRoutePending(); showLoadError();
-        var section = document.getElementById("articles");
-        if (section) scrollToTarget(section, initial);
+        clearRoutePending();
+        location.assign(articlePageUrl(id));
       });
       return;
     }
@@ -2531,7 +2548,14 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
     if (workControl && !modules.works){
       ev.preventDefault(); ev.stopPropagation();
       loadModule("works").then(function(){ workControl.click(); })
-        .catch(function(){ showLoadError(); });
+        .catch(function(){
+          var track = workControl.closest(".audio-track[data-slug]");
+          var card = workControl.closest(".work-feature[id]");
+          var slug = track ? track.getAttribute("data-slug")
+            : (card ? card.id.replace(/^work-/, "") : null);
+          if (slug) location.assign(workPageUrl(slug));
+          else showLoadError();
+        });
       return;
     }
     var filter = ev.target.closest(".art-filter");
@@ -2541,14 +2565,8 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
         .catch(function(){ showLoadError(); });
       return;
     }
-    var readBtn = ev.target.closest(".art-read");
-    if (readBtn && !modules.articles){
-      ev.preventDefault(); ev.stopPropagation();
-      loadModule("articles").then(function(){
-        var live = document.querySelector("#articlesBody .art-read");
-        if (live) live.click();
-      }).catch(function(){ showLoadError(); });
-    }
+    /* اقرأ المقالة is a plain link to the article's own page:
+       it opens the article itself at once, chunk or no chunk. */
   }, true);
   routeFromHash(true);
 
