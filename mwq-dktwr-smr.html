@@ -422,10 +422,13 @@
   .work-credit strong{color:var(--white);font-weight:800}
   .work-type{flex:none;border:1.5px solid var(--orange);color:var(--orange);border-radius:999px;
     padding:6px 20px;font-weight:900;font-size:16px;line-height:1.6;margin-top:6px}
-  /* Works that are both film score and voice over carry both badges,
-     stacked at the same corner a single badge would sit */
-  .work-types{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:6px}
-  .work-types .work-type{margin-top:0}
+  /* Works that are both film score and voice over carry both badges
+     side by side in one row, at the same corner a single badge would
+     sit. The pair shrinks on narrow phones so the row never overflows */
+  .work-types{flex:none;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;
+    margin-top:6px;margin-inline-start:auto;max-width:100%}
+  .work-types .work-type{margin-top:0;white-space:nowrap;
+    font-size:clamp(10.5px,3.2vw,16px);padding-inline:clamp(9px,2.8vw,20px)}
 
   /* Audio work: the three versions of one theme, stacked in one card.
      Same black-and-orange identity as the video cards; the panel
