@@ -91,6 +91,12 @@ if (/^#\/?works\//.test(location.hash) || /^#article-/.test(location.hash)){
     --radius:20px;
   }
   *{box-sizing:border-box}
+  /* Focus in the site identity: no blue box on mouse or touch,
+     an orange ring only for keyboard navigation */
+  *{-webkit-tap-highlight-color:transparent}
+  :focus:not(:focus-visible){outline:none}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  button::-moz-focus-inner{border:0;padding:0}
   html{scroll-behavior:smooth}
   body{
     margin:0;background:var(--black);color:var(--white);
