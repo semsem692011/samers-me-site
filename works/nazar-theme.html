@@ -59,6 +59,12 @@
   :root{--black:#0a0a0b;--coal:#121214;--panel:#17171a;--line:#26262b;
     --white:#f5f3ef;--grey:#a8a5a0;--orange:#ff5a00;--orange2:#ff7a1f;--radius:20px}
   *{box-sizing:border-box}
+  /* Focus in the site identity: no blue box on mouse or touch,
+     an orange ring only for keyboard navigation */
+  *{-webkit-tap-highlight-color:transparent}
+  :focus:not(:focus-visible){outline:none}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  button::-moz-focus-inner{border:0;padding:0}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--black);color:var(--white);
     font-family:"Cairo",system-ui,sans-serif;font-size:18px;line-height:1.75;overflow-x:hidden;
