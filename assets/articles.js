@@ -27,8 +27,16 @@
      The newest article becomes the featured one automatically;
      clicking any article opens its full text in the reading view.
      Each article also needs its standalone page at
-     articles/<id>.html: the article itself, with its own title,
-     description and photo, opening at once without the site.
+     articles/<id>.html: the article itself, with its own title
+     and description, opening at once without the site.
+     FIXED SHARE-CARD LAW for every article, here and on its
+     standalone page: og:image/twitter:image is always the same
+     card (assets/share-card-v2.jpg) — half his photo in the
+     orange glasses, half the Samer Abdelshafy logo — with the
+     article title under it. The image above is only the photo
+     inside the article/card, never the share image. If the card
+     ever changes, give it a new file name so WhatsApp, Messenger
+     and Facebook fetch the new one instead of a cached copy.
      اقرأ المقالة links straight to that page. The newest article is
      also mirrored as a static card inside #articlesBody in
      index.html, so the section holds its height and content
@@ -392,12 +400,15 @@
     end.appendChild(el("i"));
     readerArticle.appendChild(end);
     /* This article's own title and description while it is open;
-       its standalone page carries the same meta for crawlers */
+       its standalone page carries the same meta for crawlers.
+       Share image stays the fixed site card (null falls back to
+       it): half orange-glasses photo, half logo, title under it —
+       never the photo inside the article. */
     applyMeta(artPlain(artText(article.title)) + " — " + SHARE_STR[lang].site,
               artPlain(artText(article.excerpt)),
-              article.image ? SITE_URL + article.image : null,
+              null,
               SITE_URL + "articles/" + article.id + ".html",
-              artText(article.imageAlt));
+              null);
   }
   function openReader(article, opener){
     openArticle = article;
