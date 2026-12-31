@@ -56,12 +56,14 @@
   });
 
   /* ---------- Isolated work view ----------
-     #/works/<slug> opens that work (or that single audio version)
-     alone: its own card moves here, so the player, credits,
-     badges and language switching are exactly the card's own.
-     كل الأعمال returns the card to its place in the grid;
-     suggested works below open the same way. Normal browsing
-     and the old #work-<slug> links are untouched. */
+     The older #/works/<slug> address opens that work (or that
+     single audio version) alone here: its own card moves here,
+     so the player, credits, badges and language switching are
+     exactly the card's own. كل الأعمال returns the card to its
+     place in the grid; suggested works below open the same way.
+     The share link itself is the work's standalone
+     works/<slug>.html page. Normal browsing and the old
+     #work-<slug> links are untouched. */
   var WORK_STR = {
     ar:{kicker:"الأعمال", all:"كل الأعمال", suggested:"أعمال مقترحة"},
     en:{kicker:"Works", all:"All Works", suggested:"Suggested Works"}
